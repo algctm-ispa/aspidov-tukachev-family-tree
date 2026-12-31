@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2436">
+<title>Дом с двенадцатью окошками</title>
+<meta name="description" content="Новогодний подарок для мамы и папы.">
+<meta property="og:title" content="Мама, папа, вам подарок">
+<meta property="og:description" content="Двенадцать окошек, и за каждым сюрприз.">
+<meta property="og:image" content="https://algctm-ispa.github.io/aspidov-tukachev-family-tree/ng2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://algctm-ispa.github.io/aspidov-tukachev-family-tree/ng2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <p class="to">Маме и папе</p>
+    <h1>С Новым<br>2027 годом!</h1>
+    <p class="lead">В этом доме двенадцать окошек. Нажмите на любое: ставни откроются, а внутри подарок.</p>
+  </header>
+  <div class="house" id="house">
+    <svg class="roof" viewBox="0 0 400 120" aria-hidden="true">
+      <g class="smoke"><circle cx="304" cy="14" r="7"/><circle cx="312" cy="4" r="9"/><circle cx="300" cy="-8" r="11"/></g>
+      <path d="M290 26h30v56h-30z" fill="#7d3330"/><path d="M285 20h40v11a5 5 0 0 1-9 2 6 6 0 0 1-11 1 6 6 0 0 1-11-1 5 5 0 0 1-9-2z" fill="#f2f6fa"/>
+      <path d="M200 8 396 112H4z" fill="#5b2a2e"/>
+      <path d="M200 2 400 108c2 9-10 12-15 4-5 10-19 9-22-1-6 9-20 6-22-4-7 7-19 3-20-7-7 6-18 1-18-8-8 5-18-1-17-9-8 4-17-2-16-10-9 3-17-4-15-11-9 2-16-4-14-11-9 1-15-5-13-11-8 1-13-3-12-8-6 5-12 5-16 1 0 7-9 10-15 6 1 9-9 13-16 8 0 9-10 13-17 8 0 9-11 13-18 7 0 10-12 13-19 7-1 9-13 12-19 5-2 9-14 11-20 4-3 9-15 11-20 3-3 8-14 9-18 1-4 8-16 6-14-3z" fill="#f2f6fa"/>
+      <circle cx="200" cy="72" r="17" fill="#ffd27a" stroke="#f2f6fa" stroke-width="4"/><path d="M200 55v34M183 72h34" stroke="#f2f6fa" stroke-width="3"/>
+    </svg>
+    <div class="wall">
+      <div class="lights" id="lights" aria-hidden="true"></div>
+      <div class="grid" id="grid"></div>
+      <div class="ground" aria-hidden="true">
+        <svg class="tree" viewBox="0 0 100 130"><path d="M44 112h12v16H44z" fill="#5b3a29"/><path d="M50 8 24 46h12L16 78h14L8 114h84L70 78h14L64 46h12z" fill="#1f5a49"/><path d="M50 8 24 46c9 5 17 2 21-3 6 6 20 7 31 3zM16 78c10 6 22 4 28-3 9 7 26 8 40 3L70 62H30z" fill="#f2f6fa" opacity=".9"/><path d="m50 0 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd27a"/><g fill="#d4475a"><circle cx="38" cy="94" r="4"/><circle cx="62" cy="100" r="4"/><circle cx="55" cy="56" r="3.5"/></g><g fill="#ffd27a"><circle cx="50" cy="86" r="4"/><circle cx="26" cy="106" r="4"/><circle cx="77" cy="106" r="4"/><circle cx="43" cy="56" r="3.5"/></g></svg>
+        <div class="door"><span>2027</span></div>
+        <svg class="man" viewBox="0 0 90 120"><g fill="#f2f6fa"><circle cx="45" cy="92" r="27"/><circle cx="45" cy="54" r="19"/><circle cx="45" cy="27" r="14"/></g><path d="M30 38c10 7 21 7 30 0l1 7c-9 5-23 5-32 0z" fill="#b3273c"/><path d="M52 44h8l3 20h-8z" fill="#b3273c"/><path d="M45 27l15 4-15 3z" fill="#e8833a"/><g fill="#1b2b3a"><circle cx="40" cy="23" r="2"/><circle cx="50" cy="23" r="2"/><circle cx="45" cy="56" r="2"/><circle cx="45" cy="66" r="2"/><path d="M32 14h26v3H32zM36 1h18v14H36z"/></g></svg>
+      </div>
+    </div>
+    <div class="drift" aria-hidden="true"></div>
+  </div>
+  <footer>
+    <p id="count" role="status"></p>
+    <p id="final" hidden>Весь дом светится. Так светло у нас бывает, когда вы рядом.</p>
+    <p class="sign">Алла и Макс</p>
+    <button class="plain" id="reset" hidden>Закрыть все ставни и начать сначала</button>
+  </footer>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="sheet">
+    <h2 id="dt" tabindex="-1"></h2>
+    <div id="body"></div>
+    <button class="btn" id="close">Вернуться к дому</button>
+  </div>
+</dialog>
+<script src="app.js?v=2"></script>
+</body>
+</html>
